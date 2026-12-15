@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: jinwei-food-assistant
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m compileall -q app.py agent
+    startCommand: python app.py --seed
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: READ_ONLY_ADMIN
+        value: "1"
