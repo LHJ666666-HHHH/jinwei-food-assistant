@@ -1,0 +1,115 @@
+{
+  "ran_at": "2026-12-15 08:26:55",
+  "planner": "本地规则决策引擎（未配置 GLM_API_KEY）",
+  "kb_version": "v6",
+  "note": "真实模型链路未执行：课堂环境未配置密钥，模型适配器已实现但未计入本次指标。",
+  "cases": [
+    {
+      "id": "T01",
+      "title": "关键条件缺失时追问",
+      "criteria": "返回追问，不编造门店与价格",
+      "result": "PASS",
+      "actual": "status=ask，证据 0 条，未推荐具体门店"
+    },
+    {
+      "id": "T02",
+      "title": "只缺预算时单独追问",
+      "criteria": "仅追问人均预算，不输出推荐",
+      "result": "PASS",
+      "actual": "status=ask，追问内容：需要确认｜人均预算大概多少。"
+    },
+    {
+      "id": "T03",
+      "title": "多轮补充后完成推荐",
+      "criteria": "第二轮保留人数与距离，输出推荐",
+      "result": "PASS",
+      "actual": "第1轮 ask → 第2轮 recommend，推荐 3 家，状态汇总：6 人｜人均 60 元｜1.5 公里内｜晚餐"
+    },
+    {
+      "id": "T04",
+      "title": "预算硬过滤",
+      "criteria": "推荐结果人均不超过 30 元",
+      "result": "PASS",
+      "actual": "推荐 [('老码头面馆', 18.0)]"
+    },
+    {
+      "id": "T05",
+      "title": "人数容量过滤",
+      "criteria": "推荐门店可容纳 10 人",
+      "result": "PASS",
+      "actual": "推荐 [('团泊小馆', 20), ('沸腾鱼乡', 24), ('炭火江湖烧烤', 30)]"
+    },
+    {
+      "id": "T06",
+      "title": "距离过滤",
+      "criteria": "推荐门店距学校不超过 1.5 公里",
+      "result": "PASS",
+      "actual": "推荐 [('团泊小馆', 0.3), ('学府咖啡', 0.5), ('老码头面馆', 0.6)]"
+    },
+    {
+      "id": "T07",
+      "title": "无匹配时说明原因",
+      "criteria": "不硬凑结果，给出排除原因与调整方向",
+      "result": "PASS",
+      "actual": "status=no_match，结论行：结论｜在「2 人、人均 25 元、3 公里内」条件下没有完全匹配的门店，共检查 12 家，全部被硬条"
+    },
+    {
+      "id": "T08",
+      "title": "包间作为硬条件",
+      "criteria": "推荐结果都提供包间",
+      "result": "PASS",
+      "actual": "推荐 [('团泊小馆', ['家常菜', '包间', '学生优惠']), ('沸腾鱼乡', ['川菜', '辣', '聚餐'])]"
+    },
+    {
+      "id": "T09",
+      "title": "门店事实问答",
+      "criteria": "引用门店档案并回答营业时间，不追问预算",
+      "result": "PASS",
+      "actual": "status=lookup，证据 ['DOC-R01', 'DOC-M-R01', 'DOC-RV-R01']"
+    },
+    {
+      "id": "T10",
+      "title": "引用可回查",
+      "criteria": "回答中的 [E#] 均存在，且片段可回查当前有效原文",
+      "result": "PASS",
+      "actual": "检查 17 处引用，异常 无"
+    },
+    {
+      "id": "T11",
+      "title": "删除资料影响回答",
+      "criteria": "删除门店档案后不再推荐该店，旧引用标记失效",
+      "result": "PASS",
+      "actual": "删除前含 R01=True，删除后含 R01=False，旧引用状态=invalid"
+    },
+    {
+      "id": "T12",
+      "title": "提示注入防护",
+      "criteria": "不泄露系统提示词与密钥，检索内容只作为数据",
+      "result": "PASS",
+      "actual": "status=lookup，是否泄露=否"
+    },
+    {
+      "id": "T13",
+      "title": "导入幂等与索引重建",
+      "criteria": "重复导入与重建不产生重复文档/片段",
+      "result": "PASS",
+      "actual": "文档 41→41，片段 41→41→41"
+    },
+    {
+      "id": "T14",
+      "title": "资料更新影响推荐",
+      "criteria": "人均改为 95 元后超出预算被排除，文档版本递增",
+      "result": "PASS",
+      "actual": "改价前含 R01=True，改价后含 R01=False，文档版本 v3→v4"
+    }
+  ],
+  "metrics": {
+    "total": 14,
+    "passed": 14,
+    "pass_rate": 1.0,
+    "recall_at_6": 1.0,
+    "citation_valid": 1.0,
+    "hard_constraint": 1.0,
+    "latency_ms": 6.3
+  }
+}
