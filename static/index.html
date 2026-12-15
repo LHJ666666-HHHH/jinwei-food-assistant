@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>津味小助手 · 本地美食推荐与问答系统</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="seal">津</span>
+    <div class="brand-text">
+      <h1>津味小助手</h1>
+      <p>本地美食推荐与问答系统 · 自然语言处理课程设计</p>
+    </div>
+  </div>
+  <div class="status" id="status">
+    <span class="pill">知识库加载中…</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="chat">问答与推荐</button>
+  <button class="tab" data-tab="admin">资料管理</button>
+  <button class="tab" data-tab="eval">验收记录</button>
+</nav>
+
+<main>
+  <!-- ============ 问答 ============ -->
+  <section class="panel-page active" id="page-chat">
+    <aside class="pane filters">
+      <div class="pane-head">
+        <h2>用餐条件</h2>
+        <button class="ghost" id="resetBtn" type="button">重置会话</button>
+      </div>
+      <p class="hint">表单会生成一句自然语言，和手输问题走同一套决策链路。</p>
+
+      <label class="field">
+        <span>人数</span>
+        <input type="number" id="fPeople" min="1" max="40" value="6">
+      </label>
+      <label class="field">
+        <span>人均预算（元）</span>
+        <input type="number" id="fBudget" min="5" max="600" step="5" value="60">
+      </label>
+      <label class="field">
+        <span>距离</span>
+        <select id="fDistance">
+          <option value="1.5">步行可达（1.5 公里）</option>
+          <option value="3" selected>学校周边（3 公里）</option>
+          <option value="10">静海城区（10 公里）</option>
+          <option value="35">天津市区（35 公里）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>时段</span>
+        <select id="fMeal">
+          <option value="breakfast">早餐</option>
+          <option value="lunch">午餐</option>
+          <option value="dinner" selected>晚餐</option>
+          <option value="nightsnack">夜宵</option>
+        </select>
+      </label>
+
+      <div class="field">
+        <span>口味 / 品类</span>
+        <div class="chips" id="tasteChips">
+          <button type="button" data-taste="辣">辣</button>
+          <button type="button" data-taste="清淡">清淡</button>
+          <button type="button" data-taste="面食">面食</button>
+          <button type="button" data-taste="烧烤">烧烤</button>
+          <button type="button" data-taste="火锅">火锅</button>
+          <button type="button" data-taste="海鲜">海鲜</button>
+          <button type="button" data-taste="素食">素食</button>
+          <button type="button" data-taste="咖啡">咖啡</button>
+        </div>
+      </div>
+
+      <label class="switch">
+        <input type="checkbox" id="fPrivate">
+        <span>需要包间 / 安静</span>
+      </label>
+
+      <button class="primary" id="formSend" type="button">按这些条件推荐</button>
+
+      <div class="divider"></div>
+      <h3>试试这样问</h3>
+      <ul class="samples" id="samples"></ul>
+    </aside>
+
+    <section class="pane chat">
+      <div class="chat-log" id="chatLog"></div>
+      <form class="composer" id="composer">
+        <textarea id="message" rows="2" placeholder="例如：6 人聚餐，人均 60，学校附近，晚上去"></textarea>
+        <button class="primary" type="submit">发送</button>
+      </form>
+      <p class="composer-note">回答仅依据知识库片段；点击 [E1] 可查看原文与版本。</p>
+    </section>
+
+    <aside class="pane evidence">
+      <div class="pane-head">
+        <h2>证据与来源</h2>
+        <span class="count" id="evidenceCount">0 条</span>
+      </div>
+      <div id="evidenceList" class="evidence-list">
+        <p class="empty">提问后，这里会列出本次回答使用的知识片段、来源与版本。</p>
+      </div>
+      <div class="divider"></div>
+      <h3>已确认条件</h3>
+      <p class="state-summary" id="stateSummary">尚未开始</p>
+      <div class="divider"></div>
+      <h3>决策轨迹</h3>
+      <ol class="trace" id="trace"><li class="empty">等待提问</li></ol>
+    </aside>
+  </section>
+
+  <!-- ============ 资料管理 ============ -->
+  <section class="panel-page" id="page-admin">
+    <div class="admin-wrap">
+      <div class="admin-head">
+        <div>
+          <h2>知识库资料</h2>
+          <p class="hint" id="kbMeta">—</p>
+        </div>
+        <div class="admin-actions">
+          <button class="ghost" id="refreshDocs" type="button">刷新</button>
+          <button class="ghost danger" id="rebuildBtn" type="button">重建索引</button>
+        </div>
+      </div>
+
+      <div class="quick-edit">
+        <h3>改一条资料，看回答怎么变</h3>
+        <p class="hint">修改人均价格会同步重写门店档案原文、片段与索引，旧引用立即失效。</p>
+        <div class="inline-form">
+          <select id="priceRestaurant"></select>
+          <input type="number" id="priceValue" min="5" max="600" step="1" value="50">
+          <button class="primary" id="priceBtn" type="button">更新人均价格</button>
+        </div>
+      </div>
+
+      <table class="doc-table">
+        <thead>
+          <tr><th>文档</th><th>类型</th><th>定位</th><th>版本</th><th>更新时间</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="docRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 验收 ============ -->
+  <section class="panel-page" id="page-eval">
+    <div class="admin-wrap">
+      <div class="admin-head">
+        <div>
+          <h2>验收用例与评估</h2>
+          <p class="hint">T01—T14 固定用例，记录真实执行结果；未执行项如实标记。</p>
+        </div>
+        <button class="ghost" id="refreshEval" type="button">刷新</button>
+      </div>
+      <div class="metrics" id="metrics"></div>
+      <table class="doc-table eval-table">
+        <thead>
+          <tr><th>编号</th><th>用例</th><th>判定标准</th><th>结果</th><th>实测说明</th></tr>
+        </thead>
+        <tbody id="evalRows"></tbody>
+      </table>
+      <p class="hint" id="evalMeta"></p>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">证据原文</h3>
+      <button class="ghost" id="modalClose" type="button">关闭</button>
+    </div>
+    <p class="modal-meta" id="modalMeta"></p>
+    <pre class="modal-body" id="modalBody"></pre>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
