@@ -1,0 +1,314 @@
+{
+  "question": "6 个人聚餐，人均 60，3 公里内，晚上去",
+  "stages": [
+    {
+      "stage": "A 原资料",
+      "note": "团泊小馆人均 42 元，营业 10:30—21:00",
+      "status": "recommend",
+      "answer": "结论｜按「6 人 · 人均 60 元 · 3 公里内」条件，推荐 团泊小馆、炭火江湖烧烤。\n依据｜\n1. 团泊小馆（家常菜）｜人均 42 元，距学校 0.3 公里，可容纳 20 人，营业 10:30—21:00 [E6][E9]\n   · 招牌菜：红烧带鱼 38 元 [E9]\n   · 可容纳 20 人，满足 6 人聚餐；人均 42 元，在 60 元预算内；距学校 0.3 公里\n   · 6 人聚餐，按规则需提前 1 天预订；周末建议提前 2 天。 [E10]\n2. 炭火江湖烧烤（烧烤）｜人均 55 元，距学校 1.4 公里，可容纳 30 人，营业 17:00—01:00 [E1][E3]\n   · 招牌菜：羊肉串 3 元、扎啤 8 元 [E3]\n   · 可容纳 30 人，满足 6 人聚餐；人均 55 元，在 60 元预算内；距学校 1.4 公里\n   · 6 人聚餐，按规则需提前 1 天预订；周末建议提前 2 天。 [E10]\n限制｜价格与营业时间是 2026-11 的快照，人均会随点菜浮动；6 人及以上建议提前 1 天预订 [E10]。\n说明｜依据知识库 v1（41 个文档 / 41 个片段），资料为课程模拟数据，价格与营业时间以门店当日为准。",
+      "cards": [
+        [
+          "R01",
+          "团泊小馆",
+          42.0
+        ],
+        [
+          "R03",
+          "炭火江湖烧烤",
+          55.0
+        ],
+        [
+          "R02",
+          "老码头面馆",
+          18.0
+        ]
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "DOC-R03",
+          "version": "v1",
+          "location": "门店档案/R03/第1段"
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "DOC-R02",
+          "version": "v1",
+          "location": "门店档案/R02/第1段"
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "DOC-M-R03",
+          "version": "v1",
+          "location": "菜单价格/R03/第1段"
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "DOC-M-R02",
+          "version": "v1",
+          "location": "菜单价格/R02/第1段"
+        },
+        {
+          "evidence_id": "E5",
+          "doc_id": "DOC-RV-R03",
+          "version": "v1",
+          "location": "评价摘录/R03/第1段"
+        },
+        {
+          "evidence_id": "E6",
+          "doc_id": "DOC-R01",
+          "version": "v1",
+          "location": "门店档案/R01/第1段"
+        },
+        {
+          "evidence_id": "E7",
+          "doc_id": "DOC-RV-R02",
+          "version": "v1",
+          "location": "评价摘录/R02/第1段"
+        },
+        {
+          "evidence_id": "E8",
+          "doc_id": "DOC-RV-R01",
+          "version": "v1",
+          "location": "评价摘录/R01/第1段"
+        },
+        {
+          "evidence_id": "E9",
+          "doc_id": "DOC-M-R01",
+          "version": "v1",
+          "location": "菜单价格/R01/第1段"
+        },
+        {
+          "evidence_id": "E10",
+          "doc_id": "DOC-P01",
+          "version": "v1",
+          "location": "门店规则/P01/第1段"
+        },
+        {
+          "evidence_id": "E11",
+          "doc_id": "DOC-P02",
+          "version": "v1",
+          "location": "门店规则/P02/第1段"
+        },
+        {
+          "evidence_id": "E12",
+          "doc_id": "DOC-P05",
+          "version": "v1",
+          "location": "门店规则/P05/第1段"
+        }
+      ],
+      "kb_version": "v1"
+    },
+    {
+      "stage": "B 删除门店档案",
+      "note": "DOC-R01 软删除，门店从知识库移除",
+      "status": "recommend",
+      "answer": "结论｜按「6 人 · 人均 60 元 · 3 公里内」条件，推荐 炭火江湖烧烤、老码头面馆。\n依据｜\n1. 炭火江湖烧烤（烧烤）｜人均 55 元，距学校 1.4 公里，可容纳 30 人，营业 17:00—01:00 [E1][E3]\n   · 招牌菜：羊肉串 3 元、扎啤 8 元 [E3]\n   · 可容纳 30 人，满足 6 人聚餐；人均 55 元，在 60 元预算内；距学校 1.4 公里\n   · 6 人聚餐，按规则需提前 1 天预订；周末建议提前 2 天。 [E10]\n2. 老码头面馆（面食）｜人均 18 元，距学校 0.6 公里，可容纳 12 人，营业 07:00—20:30 [E2][E4]\n   · 招牌菜：牛肉板面 16 元 [E4]\n   · 可容纳 12 人，满足 6 人聚餐；人均 18 元，在 60 元预算内；距学校 0.6 公里\n   · 6 人聚餐，按规则需提前 1 天预订；周末建议提前 2 天。 [E10]\n限制｜价格与营业时间是 2026-11 的快照，人均会随点菜浮动；6 人及以上建议提前 1 天预订 [E10]。\n说明｜依据知识库 v2（40 个文档 / 40 个片段），资料为课程模拟数据，价格与营业时间以门店当日为准。",
+      "cards": [
+        [
+          "R03",
+          "炭火江湖烧烤",
+          55.0
+        ],
+        [
+          "R02",
+          "老码头面馆",
+          18.0
+        ],
+        [
+          "R11",
+          "学府咖啡",
+          35.0
+        ]
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "DOC-R03",
+          "version": "v1",
+          "location": "门店档案/R03/第1段"
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "DOC-R02",
+          "version": "v1",
+          "location": "门店档案/R02/第1段"
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "DOC-M-R03",
+          "version": "v1",
+          "location": "菜单价格/R03/第1段"
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "DOC-M-R02",
+          "version": "v1",
+          "location": "菜单价格/R02/第1段"
+        },
+        {
+          "evidence_id": "E5",
+          "doc_id": "DOC-RV-R03",
+          "version": "v1",
+          "location": "评价摘录/R03/第1段"
+        },
+        {
+          "evidence_id": "E6",
+          "doc_id": "DOC-R11",
+          "version": "v1",
+          "location": "门店档案/R11/第1段"
+        },
+        {
+          "evidence_id": "E7",
+          "doc_id": "DOC-RV-R11",
+          "version": "v1",
+          "location": "评价摘录/R11/第1段"
+        },
+        {
+          "evidence_id": "E8",
+          "doc_id": "DOC-RV-R02",
+          "version": "v1",
+          "location": "评价摘录/R02/第1段"
+        },
+        {
+          "evidence_id": "E9",
+          "doc_id": "DOC-M-R11",
+          "version": "v1",
+          "location": "菜单价格/R11/第1段"
+        },
+        {
+          "evidence_id": "E10",
+          "doc_id": "DOC-P01",
+          "version": "v1",
+          "location": "门店规则/P01/第1段"
+        },
+        {
+          "evidence_id": "E11",
+          "doc_id": "DOC-P02",
+          "version": "v1",
+          "location": "门店规则/P02/第1段"
+        },
+        {
+          "evidence_id": "E12",
+          "doc_id": "DOC-P05",
+          "version": "v1",
+          "location": "门店规则/P05/第1段"
+        }
+      ],
+      "kb_version": "v2"
+    },
+    {
+      "stage": "C 恢复并改为 50 元",
+      "note": "同一门店人均 42→50 元，仍在 60 元预算内",
+      "status": "recommend",
+      "answer": "结论｜按「6 人 · 人均 60 元 · 3 公里内」条件，推荐 团泊小馆、炭火江湖烧烤。\n依据｜\n1. 团泊小馆（家常菜）｜人均 50 元，距学校 0.3 公里，可容纳 20 人，营业 10:30—21:00 [E6][E9]\n   · 招牌菜：红烧带鱼 38 元 [E9]\n   · 可容纳 20 人，满足 6 人聚餐；人均 50 元，在 60 元预算内；距学校 0.3 公里\n   · 6 人聚餐，按规则需提前 1 天预订；周末建议提前 2 天。 [E10]\n2. 炭火江湖烧烤（烧烤）｜人均 55 元，距学校 1.4 公里，可容纳 30 人，营业 17:00—01:00 [E1][E3]\n   · 招牌菜：羊肉串 3 元、扎啤 8 元 [E3]\n   · 可容纳 30 人，满足 6 人聚餐；人均 55 元，在 60 元预算内；距学校 1.4 公里\n   · 6 人聚餐，按规则需提前 1 天预订；周末建议提前 2 天。 [E10]\n限制｜价格与营业时间是 2026-11 的快照，人均会随点菜浮动；6 人及以上建议提前 1 天预订 [E10]。\n说明｜依据知识库 v4（41 个文档 / 41 个片段），资料为课程模拟数据，价格与营业时间以门店当日为准。",
+      "cards": [
+        [
+          "R01",
+          "团泊小馆",
+          50.0
+        ],
+        [
+          "R03",
+          "炭火江湖烧烤",
+          55.0
+        ],
+        [
+          "R02",
+          "老码头面馆",
+          18.0
+        ]
+      ],
+      "evidence": [
+        {
+          "evidence_id": "E1",
+          "doc_id": "DOC-R03",
+          "version": "v1",
+          "location": "门店档案/R03/第1段"
+        },
+        {
+          "evidence_id": "E2",
+          "doc_id": "DOC-R02",
+          "version": "v1",
+          "location": "门店档案/R02/第1段"
+        },
+        {
+          "evidence_id": "E3",
+          "doc_id": "DOC-M-R03",
+          "version": "v1",
+          "location": "菜单价格/R03/第1段"
+        },
+        {
+          "evidence_id": "E4",
+          "doc_id": "DOC-M-R02",
+          "version": "v1",
+          "location": "菜单价格/R02/第1段"
+        },
+        {
+          "evidence_id": "E5",
+          "doc_id": "DOC-RV-R03",
+          "version": "v1",
+          "location": "评价摘录/R03/第1段"
+        },
+        {
+          "evidence_id": "E6",
+          "doc_id": "DOC-R01",
+          "version": "v4",
+          "location": "门店档案/R01/第1段"
+        },
+        {
+          "evidence_id": "E7",
+          "doc_id": "DOC-RV-R02",
+          "version": "v1",
+          "location": "评价摘录/R02/第1段"
+        },
+        {
+          "evidence_id": "E8",
+          "doc_id": "DOC-RV-R01",
+          "version": "v1",
+          "location": "评价摘录/R01/第1段"
+        },
+        {
+          "evidence_id": "E9",
+          "doc_id": "DOC-M-R01",
+          "version": "v1",
+          "location": "菜单价格/R01/第1段"
+        },
+        {
+          "evidence_id": "E10",
+          "doc_id": "DOC-P01",
+          "version": "v1",
+          "location": "门店规则/P01/第1段"
+        },
+        {
+          "evidence_id": "E11",
+          "doc_id": "DOC-P02",
+          "version": "v1",
+          "location": "门店规则/P02/第1段"
+        },
+        {
+          "evidence_id": "E12",
+          "doc_id": "DOC-P05",
+          "version": "v1",
+          "location": "门店规则/P05/第1段"
+        }
+      ],
+      "kb_version": "v4"
+    }
+  ],
+  "old_reference": {
+    "ok": false,
+    "status": "invalid",
+    "message": "该资料已被删除或更新，旧引用不可继续作为依据。",
+    "chunk_id": 1,
+    "doc_id": "DOC-R01",
+    "title": "R01 团泊小馆｜门店档案",
+    "doc_type": "restaurant",
+    "source": "课程模拟数据",
+    "location": "门店档案/R01/第1段",
+    "version": "v1",
+    "updated_at": "2026-11-20",
+    "restaurant_id": "R01",
+    "text": "门店：团泊小馆（R01）\n品类：家常菜 所在区：静海区\n地址：团泊新城仁爱学院东门300米\n距学校：0.3 公里（步行约 4 分钟，按 5 公里/小时估算）\n人均：42 元/人 可容纳：20 人\n营业时间：10:30—21:00\n标签：家常菜,包间,学生优惠,适合聚餐\n评分：4.5（模拟点评样本，仅代表样本内主观体验）\n招牌菜：红烧带鱼\n数据快照：2026-11-20 来源：课程模拟数据"
+  }
+}
